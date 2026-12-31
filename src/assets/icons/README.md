@@ -1,6 +1,6 @@
 # Extension icons
 
-The public Strongbox Browser AutoFill repository does not ship upstream store artwork. The PNGs here are derived for local and CI builds from the official Strongbox app icon on the [Apple App Store listing](https://apps.apple.com/app/strongbox-password-safe/id897283731) (Phoebe Code Limited). Trademark remains with Strongbox; these files exist only so `webpack` can copy working assets into `dist/`.
+The public Strongbox Browser AutoFill repository does not ship upstream store artwork. The PNGs here are derived for local and CI builds from the official Strongbox app icon on the [Apple App Store listing](https://apps.apple.com/app/strongbox-password-safe/id897283731) (Phoebe Code Limited). Trademark remains with Strongbox; these files exist only so `webpack` can copy working assets into `bundled/`.
 
 | File | Use |
 |------|-----|

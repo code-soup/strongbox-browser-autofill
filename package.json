@@ -6,6 +6,7 @@
   "scripts": {
     "dev:chrome": "NODE_ENV=development TARGET_BROWSER=chrome webpack --watch",
     "dev:firefox": "NODE_ENV=development TARGET_BROWSER=firefox webpack --watch",
+    "build": "npm run build:chrome && npm run build:firefox",
     "build:chrome": "NODE_ENV=production TARGET_BROWSER=chrome webpack",
     "build:firefox": "NODE_ENV=production TARGET_BROWSER=firefox webpack",
     "lint": "eslint . --ext .ts",

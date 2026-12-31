@@ -7,7 +7,7 @@ const webpack = require('webpack');
 
 
 const sourcePath = path.join(__dirname, 'src');
-const destPath = path.join(__dirname, 'dist');
+const destPath = path.join(__dirname, 'bundled');
 const targetBrowser = process.env.TARGET_BROWSER;
 
 const prod = process.env.NODE_ENV === 'production';
