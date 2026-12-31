@@ -247,6 +247,13 @@ export class IframeManager {
     }
   }
 
+  isInlineMenuOpenFor(anchor: HTMLInputElement): boolean {
+    if (!document.querySelector('com-strongbox-extension')) {
+      return false;
+    }
+    return this.iframeComponentType === IframeComponentTypes.InlineMiniFieldMenu && this.anchorEl === anchor;
+  }
+
   restoreFocus() {
     requestAnimationFrame(() => {
       this.anchorEl?.focus();

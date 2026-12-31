@@ -1,6 +1,9 @@
 import browser from 'webextension-polyfill';
 
-const INLINE_ICON_ARIA_LABEL = 'Open Strongbox credential picker';
+const INLINE_ICON_ARIA_LABEL = 'Toggle Strongbox credential picker';
+
+/** Bundled circle app icon (see src/assets/icons/README.md). */
+export const INLINE_FIELD_ICON_URL = 'assets/icons/app-icon-circle.png';
 
 export class InlineMiniFieldIcon {
   fieldElement: HTMLInputElement;
@@ -67,7 +70,8 @@ export class InlineMiniFieldIcon {
     icon.setAttribute('tabindex', '0');
     icon.setAttribute('aria-label', INLINE_ICON_ARIA_LABEL);
     icon.style.zIndex = '2147483640';
-    icon.style.backgroundImage = 'url(' + browser.runtime.getURL('assets/icons/app-icon-circle.png') + ')';
+    icon.style.backgroundImage = 'url(' + browser.runtime.getURL(INLINE_FIELD_ICON_URL) + ')';
+    icon.style.backgroundPosition = 'center';
     icon.style.filter = disconnected ? 'saturate(0%)' : '';
     icon.style.backgroundSize = 'contain';
     icon.style.backgroundRepeat = 'no-repeat';

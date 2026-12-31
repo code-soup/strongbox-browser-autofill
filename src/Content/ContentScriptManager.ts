@@ -423,6 +423,10 @@ export class ContentScriptManager {
     const disconnected = status == null;
 
     this.currentInlineMiniFieldIcon = InlineMiniFieldIcon.attachToField(fieldElement, disconnected, () => {
+      if (this.iframeManager.isInlineMenuOpenFor(fieldElement)) {
+        this.hideInlineMenuOnly();
+        return;
+      }
       void this.showInlineMenuOnInputElement(fieldElement, isPasswordField);
     });
   }
