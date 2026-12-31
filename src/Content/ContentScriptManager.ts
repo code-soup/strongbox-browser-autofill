@@ -22,6 +22,7 @@ import { GetPasswordAndStrengthRequest } from '../Messaging/Protocol/GetPassword
 import { GetPasswordAndStrengthResponse } from '../Messaging/Protocol/GetPasswordAndStrengthResponse';
 import { SearchResponse } from '../Messaging/Protocol/SearchResponse';
 import { GetNewEntryDefaultsResponseV2 } from '../Messaging/Protocol/GetNewEntryDefaultsResponseV2';
+import { InlineMiniFieldIcon } from './InlineMiniFieldIcon';
 
 export interface MainPageInformation {
   title: string;
@@ -36,6 +37,7 @@ export class ContentScriptManager {
   reactRoot: ReactDOM.Root;
   reactRootPopupMenu: ReactDOM.Root | null;
   currentInlineMenuInputElement: HTMLElement | null;
+  currentInlineMiniFieldIcon: InlineMiniFieldIcon | null = null;
   iframeManager: IframeManager;
   hideInlineMenusForAWhile = false;
   showLargeTextView = false;
@@ -299,10 +301,6 @@ export class ContentScriptManager {
       SettingsStore.setSettings(settings);
     }
 
-    if (!Utils.isMacintosh()) {
-      return false;
-    }
-
     if (!settings.showInlineIconAndPopupMenu || Settings.isUrlIsInDoNotShowInlineMenusList(settings, document.location.href)) {
       return false;
     }
@@ -345,9 +343,16 @@ export class ContentScriptManager {
     }
   }
 
-  async onFocusChanged(event: Event) {
-    this.currentInlineMenuInputElement = null;
+  hideInlineIcon(): void {
+    this.currentInlineMiniFieldIcon?.detach();
+    this.currentInlineMiniFieldIcon = null;
+  }
 
+  hideInlineMenuOnly(): void {
+    this.iframeManager.remove();
+  }
+
+  async onFocusChanged(event: Event) {
     if (!this.listen) {
       
       return;
@@ -360,7 +365,6 @@ export class ContentScriptManager {
     this.clearBlurTimeout();
 
     if (event.type === 'blur') {
-      
       this.timeout = setTimeout(() => {
         this.autoShowInlineMenuIfFocusedInputRecognized();
         this.timeout = null;
@@ -373,35 +377,61 @@ export class ContentScriptManager {
   
 
   async autoShowInlineMenuIfFocusedInputRecognized() {
-    if (document.activeElement && document.activeElement instanceof HTMLInputElement) {
-      const focusedElement = document.activeElement as HTMLInputElement;
+    const shouldRun = await this.shouldAutoShowInlineMenuOnFocus();
 
-      const shouldRun = await this.shouldAutoShowInlineMenuOnFocus();
-      if (!shouldRun) {
-        return;
-      }
+    if (!document.activeElement || !(document.activeElement instanceof HTMLInputElement)) {
+      this.hideInlineIcon();
+      this.hideInlineMenuOnly();
+      this.currentInlineMenuInputElement = null;
+      return;
+    }
 
-      const usernames = await PageAnalyser.getAllUsernameInputs();
-      const isRecognizedUsernameField = usernames.some(input => input == focusedElement);
-      const passwords = await PageAnalyser.getAllPasswordInputs();
-      const isRecognizedPasswordField = passwords.some(input => input == focusedElement);
+    const focusedElement = document.activeElement as HTMLInputElement;
 
-      if (isRecognizedUsernameField || isRecognizedPasswordField) {
+    if (!shouldRun) {
+      this.hideInlineIcon();
+      this.hideInlineMenuOnly();
+      this.currentInlineMenuInputElement = null;
+      return;
+    }
 
-        this.currentInlineMenuInputElement = focusedElement;
+    const usernames = await PageAnalyser.getAllUsernameInputs();
+    const isRecognizedUsernameField = usernames.some(input => input == focusedElement);
+    const passwords = await PageAnalyser.getAllPasswordInputs();
+    const isRecognizedPasswordField = passwords.some(input => input == focusedElement);
 
-        this.showInlineMenuOnInputElement(focusedElement, isRecognizedPasswordField);
-      } else {
-      }
+    if (isRecognizedUsernameField || isRecognizedPasswordField) {
+      this.currentInlineMenuInputElement = focusedElement;
+      await this.showInlineIconOnInputElement(focusedElement, isRecognizedPasswordField);
     } else {
+      this.hideInlineIcon();
+      this.hideInlineMenuOnly();
+      this.currentInlineMenuInputElement = null;
     }
   }
 
-  async forceShowInlineMenuOnCurrentInput() {
-    if (!Utils.isMacintosh()) {
-      return false;
+  async showInlineIconOnInputElement(fieldElement: HTMLInputElement, isPasswordField: boolean): Promise<void> {
+    if (this.currentInlineMiniFieldIcon?.fieldElement === fieldElement) {
+      const status = await this.getStatus();
+      this.currentInlineMiniFieldIcon.setDisconnected(status == null);
+      return;
     }
 
+    this.hideInlineIcon();
+
+    const status = await this.getStatus();
+    const disconnected = status == null;
+
+    this.currentInlineMiniFieldIcon = InlineMiniFieldIcon.attachToField(fieldElement, disconnected, () => {
+      if (this.iframeManager.isInlineMenuOpenFor(fieldElement)) {
+        this.hideInlineMenuOnly();
+        return;
+      }
+      void this.showInlineMenuOnInputElement(fieldElement, isPasswordField);
+    });
+  }
+
+  async forceShowInlineMenuOnCurrentInput() {
     if (document.activeElement && document.activeElement instanceof HTMLInputElement) {
       const focusedElement = document.activeElement as HTMLInputElement;
 

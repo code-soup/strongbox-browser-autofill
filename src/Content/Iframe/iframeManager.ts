@@ -2,6 +2,7 @@ import browser from 'webextension-polyfill';
 import { ContentScriptManager, MainPageInformation } from '../ContentScriptManager';
 import { Utils } from '../../Utils';
 import { SettingsStore } from '../../Settings/SettingsStore';
+import { InlineMiniFieldIcon } from '../InlineMiniFieldIcon';
 
 export enum IframeComponentTypes {
   InlineMiniFieldMenu,
@@ -163,9 +164,12 @@ export class IframeManager {
 
       const onMainPageClickPressed = (event: Event) => {
         setTimeout(() => {
+          if (InlineMiniFieldIcon.isEventForStrongboxInlineUi(event)) {
+            return;
+          }
+
           const clickedElement = event.target as HTMLElement;
 
-          
           let siblings: Array<Element> = [];
           if (clickedElement.parentElement) {
             siblings = Array.from(clickedElement.parentElement.children);
@@ -174,7 +178,7 @@ export class IframeManager {
           if (!siblings.includes(this.contentScriptManager.currentInlineMenuInputElement as Element)) {
             this.remove();
           }
-        }, 100); 
+        }, 100);
       };
 
       const onMainPageKeyup = (event: KeyboardEvent) => {
@@ -241,6 +245,13 @@ export class IframeManager {
         this.areMainPageEventListenersAdded = true;
       }
     }
+  }
+
+  isInlineMenuOpenFor(anchor: HTMLInputElement): boolean {
+    if (!document.querySelector('com-strongbox-extension')) {
+      return false;
+    }
+    return this.iframeComponentType === IframeComponentTypes.InlineMiniFieldMenu && this.anchorEl === anchor;
   }
 
   restoreFocus() {
