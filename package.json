@@ -17,8 +17,10 @@
   "license": "AGPL-3.0-or-later",
   "devDependencies": {
     "@types/lodash.debounce": "^4.0.7",
+    "@types/node": "^20.14.10",
     "@types/react": "^18.0.17",
     "@types/react-dom": "^18.0.6",
+    "@types/react-syntax-highlighter": "^15.5.13",
     "@types/webextension-polyfill": "^0.9.0",
     "@typescript-eslint/eslint-plugin": "^5.53.0",
     "@typescript-eslint/parser": "^5.53.0",
