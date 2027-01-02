@@ -4,7 +4,8 @@ The public Strongbox Browser AutoFill repository does not ship upstream store ar
 
 | File | Use |
 |------|-----|
-| `app-icon-circle.png` | Inline field icon (`InlineMiniFieldIcon`, dialogs) |
+| `app-icon-circle.svg` | Inline field padlock (`InlineMiniFieldIcon`, dialogs); preferred — sharp at small sizes |
+| `app-icon-circle.png` | Raster fallback / legacy |
 | `app-icon-blue-{19,38,128}.png` | Toolbar / manifest default |
 | `app-icon-grey-{19,38}.png` | Disconnected toolbar state |
 | `app-icon-all-locked-{19,38}.png` | All databases locked toolbar state |

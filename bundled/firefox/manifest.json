@@ -34,6 +34,7 @@
     "default_popup": "popup.html"
   },
   "web_accessible_resources": [
+    "assets/icons/app-icon-circle.svg",
     "assets/icons/app-icon-circle.png"
   ],
   "commands": {

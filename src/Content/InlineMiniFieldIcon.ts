@@ -2,8 +2,8 @@ import browser from 'webextension-polyfill';
 
 const INLINE_ICON_ARIA_LABEL = 'Toggle Strongbox credential picker';
 
-/** Bundled circle app icon (see src/assets/icons/README.md). */
-export const INLINE_FIELD_ICON_URL = 'assets/icons/app-icon-circle.png';
+/** Bundled circle padlock (see src/assets/icons/README.md). SVG scales cleanly at 16–24px. */
+export const INLINE_FIELD_ICON_URL = 'assets/icons/app-icon-circle.svg';
 
 export class InlineMiniFieldIcon {
   fieldElement: HTMLInputElement;

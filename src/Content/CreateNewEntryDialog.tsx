@@ -372,7 +372,7 @@ export default function CreateNewEntryDialog(props: CreateNewEntryDialogProps) {
               width: 24,
               
             }}
-            src={browser.runtime.getURL('assets/icons/app-icon-circle.png')}
+            src={browser.runtime.getURL('assets/icons/app-icon-circle.svg')}
           />
           <Typography color="text.secondary" variant="body1">
             {t('create-new-entry-dialog.title')}
