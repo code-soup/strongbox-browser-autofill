@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Strongbox AutoFill",
+  "name": "Strongbox AutoFill (Code Soup)",
   "version": "1.2.3",
   "icons": {
     "128": "assets/icons/app-icon-blue-128.png"
@@ -42,15 +42,15 @@
     }
   },
   "action": {
-    "default_title": "Strongbox",
+    "default_title": "Strongbox CS",
     "default_popup": "popup.html",
     "default_icon": {
       "19": "assets/icons/app-icon-blue-19.png",
       "38": "assets/icons/app-icon-blue-38.png"
     }
   },
-  "description": "Strongbox Browser AutoFill Extension",
-  "short_name": "Strongbox",
+  "description": "Code Soup build: Strongbox autofill with inline padlock menu (dev unpacked).",
+  "short_name": "Strongbox CS",
   "permissions": [
     "tabs",
     "nativeMessaging",
