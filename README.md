@@ -1,73 +1,104 @@
-# Strongbox Browser AutoFill Extension
-Strongbox Browser AutoFill Extension official distributions can be found on the relevant browser stores here:
+# Strongbox AutoFill (Code Soup) — unofficial fork
 
-- Chrome/Chromium: https://chrome.google.com/webstore/detail/strongbox-autofill/mnilpkfepdibngheginihjpknnopchbn
-- Firefox: https://addons.mozilla.org/firefox/addon/strongbox-autofill/
+This repository is **not** the official Strongbox Browser AutoFill extension. It is an **unofficial, custom fork** maintained separately from Phoebe Code / Strongbox. For production use, support, and updates, use the **official** releases:
 
-# Localization - Help Wanted
-If you would like to see Strongbox translated into your language just get in touch (support@strongboxsafe.com) and we'll get you access to our localization platform. Localization and translation is managed through the parallel Babel project. This is managed under the MIT licence to avoid issues with the Apple's App Store and ownership:
+| Channel | Link |
+|---------|------|
+| Chrome / Chromium | [Strongbox AutoFill on the Chrome Web Store](https://chrome.google.com/webstore/detail/strongbox-autofill/mnilpkfepdibngheginihjpknnopchbn) |
+| Firefox | [Strongbox AutoFill on Firefox Add-ons](https://addons.mozilla.org/firefox/addon/strongbox-autofill/) |
+| Upstream source | [strongbox-password-safe/strongbox-browser-autofill](https://github.com/strongbox-password-safe/strongbox-browser-autofill) |
+| Strongbox desktop app | [strongboxsafe.com](https://strongboxsafe.com/) |
 
-https://github.com/strongbox-password-safe/babel
+---
 
-Big thank you to all the localization contributors
+## What this fork changes
 
-- Chinese - GY & Attis & Anonymous
-- Czech - S474N
-- Dutch - Wishes to remain anonymous
-- French - Charles-Ivan Chesneau
-- German - @Slummi
-- Greek - John Spiropoulos
-- Italian - Marco Ermini
-- Japanese - Anonymous
-- Norwegian - Ole Aldric
-- Polish - Łukasz Oryński
-- Portuguese (PT-BR) - Wolfgang Marcos
-- Russian - Wishes to remain anonymous
-- Spanish - Wishes to remain anonymous
-- Swedish - Jari Häkkinen
-- Turkish - evreka
-- Ukrainian - Artem Polivanchuk
+- **Display name:** `Strongbox AutoFill (Code Soup)` (short name `Strongbox CS`) so it is distinguishable from the store build in the browser UI.
+- **Inline padlock / inline menu:** UX adjustments around the inline icon and popup menu on login fields (enable in the extension settings under **Inline menu** → **Show inline icon and popup menu**).
+- **Local / unsigned builds:** Intended for development and personal installs from this tree. Outputs land in `bundled/chrome` and `bundled/firefox` after `npm run build`.
+- **Extension IDs (native messaging):** Chrome and Firefox IDs match the **official** extension so the existing Strongbox desktop native-messaging host configuration continues to work when you run the official Strongbox app. You should still remove the **store** Strongbox extension from a profile before loading this fork, so only one autofill extension is active.
 
-# License Notes (AGPL)
-This code provided here is licensed under the GNU AGPL by default, except for localization which is managed under the MIT Licence in the Babel sub project. Copyright/Ownership is held by Mark McGuill.
+This fork may be ahead of or behind upstream `main`; it is not reviewed or signed by Mozilla or Google.
 
-# Supporting Development
-There are several ways you can help support continuous development. 
+---
 
-### App Store Purchase
-Obviously if you purchase a subscription or lifetime licence Apple's App Stores that's really helpful. 
+## Permanent setup (from source)
 
-### Leave a Review
-If you like the app, you can always help out by leaving a *5 star review* in the App Store(s) (Apple, Mozilla or Google's stores). This is very helpful, and helps get the word out about Strongbox. If you can, please leave a positive comment too. You can review the App on Apple here:
+**Requirements**
 
-Apple App Store: https://apps.apple.com/app/strongbox-password-safe/id897283731
-Chrome/Chromium: https://chrome.google.com/webstore/detail/strongbox-autofill/mnilpkfepdibngheginihjpknnopchbn
-Firefox: https://addons.mozilla.org/firefox/addon/strongbox-autofill/
+1. [Strongbox](https://strongboxsafe.com/) installed and running when you autofill.
+2. Official native-messaging setup (normally created when you install the **official** browser extension once, or via Strongbox’s own setup). This fork expects the same `com.markmcguill.strongbox` host and official extension IDs.
+3. Node.js and npm for building.
 
-# Help / Tech Support
-If you're having trouble, please checkout the following sources:
+**Build**
 
-- [Online Support](https://strongboxsafe.com/support/) 
-- [Twitter @StrongboxSafe](https://twitter.com/StrongboxSafe "@StrongboxSafe") 
-- [Reddit r/strongbox](https://www.reddit.com/r/strongbox/ "r/strongbox")
+```bash
+git clone <this-repo-url>
+cd strongbox-browser-autofill
+npm install
+npm run build
+```
 
-Another important step is to restart your device, it's surprising how often this can fix issues.
+Artifacts: `bundled/chrome/`, `bundled/firefox/`, and (optional) a zip you create from `bundled/firefox/` for sideloading.
 
-# Build Issues
-The code is provided here in the spirit transparency, security and openness. Anyone can view the code and verify that everything is above board, the algorithms are correct and there are no backdoors or other malicious features present. Please do not file issues about build trouble or problems, they will be closed as "won't fix". What is here is all of the functional code used in building Strongbox Browser AutoFill, other non functional files (e.g. artwork, images, auxilliary and build configs) are not present. Translation strings files are managed in the separate Babel repository. 
+### Chrome / Chromium (persistent)
 
-# Open Source not Open Contribution
-At the moment, we are not accepting pull requests and do not want to manage contributions from others. The code here is under the AGPL which Apple will not allow in the App Store. The code is provided here in the spirit of transparency, security and openness.
+1. Quit the browser completely.
+2. Open `chrome://extensions`, turn on **Developer mode**.
+3. Remove any existing **Strongbox AutoFill** extension (store or old unpacked).
+4. **Load unpacked** → select `bundled/chrome/`.
+5. Confirm name **Strongbox AutoFill (Code Soup)** and that autofill works with Strongbox open.
 
-# Acknowledgements
-Kudos to Rony Shapiro, Bruce Schneier and all the Password Safe team for their amazing work and the original Password Safe format and application.
+Reload the unpacked folder after rebuilding; the install persists across restarts.
 
-The official KeePass site is here:
+### Firefox and Firefox-based browsers (persistent)
 
-https://keepass.info/
+**Mozilla Firefox Release** (the default public build) **does not load unsigned extensions**, including this fork. Use one of:
 
-Credit to Dominik Reichl and all the KeePass team for their incredible technical skill, for coming up with a great format, and their seminal KeePass app. 
+- **Firefox Developer Edition** (recommended on macOS; same `~/Library/Application Support/Firefox` profiles as Release), or
+- **Waterfox** / **LibreWolf**, which allow unsigned profile installs with the usual prefs.
 
-Hats off to the KeePassXC team for their fantastic cross platform apps. 
+Do **not** rely on **Load Temporary Add-on** in `about:debugging` if you want the extension after quit; temporary loads are removed when the browser exits.
 
-https://keepassxc.org/
+**Profile install (survives quit)**
+
+1. Quit the browser.
+2. Find your profile directory (`about:support` → **Profile Folder**).
+3. Remove any old `extensions/strongbox@phoebecode.com.xpi` or symlink for that ID.
+4. Copy the **contents** of `bundled/firefox/` into  
+   `{profile}/extensions/strongbox@phoebecode.com/`  
+   (must be real files inside the profile, not a symlink to another disk path).
+5. Append to `{profile}/user.js` (create if missing):
+
+   ```js
+   user_pref("xpinstall.signatures.required", false);
+   user_pref("extensions.langpacks.signatures.required", false);
+   user_pref("extensions.autoDisableScopes", 0);
+   user_pref("extensions.enabledScopes", 15);
+   ```
+
+   On **Firefox Release**, these preferences are **ignored**; use Developer Edition or another build above.
+
+6. Ensure  
+   `NativeMessagingHosts/com.markmcguill.strongbox.json`  
+   exists under that browser’s application support directory and allows `strongbox@phoebecode.com`.
+7. Restart the browser → `about:addons` → **Strongbox AutoFill (Code Soup)**.
+
+On macOS, avoid keeping both **Firefox Release** and **Firefox Developer Edition** in Applications if you want to prevent opening the wrong one; Developer Edition reuses the same Firefox profile data.
+
+### After code changes
+
+```bash
+npm run build
+```
+
+Then reload the Chrome unpacked extension or re-copy / rsync into the Firefox profile `extensions/strongbox@phoebecode.com/` directory and restart.
+
+---
+
+## Use at your own risk
+
+- This fork is **unofficial**, **not** endorsed by Strongbox / Phoebe Code, and **not** distributed through Mozilla or Google signing for this custom build.
+- You use it **at your own risk**. The authors provide **no warranty**; you are responsible for security, backups, and compliance with store policies and local law.
+- Autofill touches credentials. Review the code, keep Strongbox and the OS updated, and prefer the **official** store extensions for everyday use unless you accept the risk of running an unsigned, self-built extension.
+- Upstream licensing (AGPL) still applies to the underlying project; see upstream repository and license files.
