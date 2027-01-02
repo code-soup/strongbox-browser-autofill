@@ -14,7 +14,18 @@ This repository is **not** the official Strongbox Browser AutoFill extension. It
 ## What this fork changes
 
 - **Display name:** `Strongbox AutoFill (Code Soup)` (short name `Strongbox CS`) so it is distinguishable from the store build in the browser UI.
-- **Inline padlock / inline menu:** UX adjustments around the inline icon and popup menu on login fields (enable in the extension settings under **Inline menu** → **Show inline icon and popup menu**).
+- **Inline padlock / inline menu:** On pages with recognized username or password fields, a small Strongbox padlock appears **inside** the field (not only in the toolbar). Click it to open an inline credential picker next to the field instead of hunting through the full extension popup. Turn it on under **Inline menu** → **Show inline icon and popup menu**.
+
+  **How it looks**
+
+  On a login form, the padlock sits in the password (or username) input so you can autofill from the page itself:
+
+  ![Password field with an inline Strongbox padlock icon inside the input](src/assets/screenshots/strongbox-01.webp)
+
+  After you click the padlock, a compact menu lists matching vault entries; pick one to fill the form:
+
+  ![Inline dropdown menu beside the field showing Strongbox credentials to autofill](src/assets/screenshots/strongbox-02.webp)
+
 - **Local / unsigned builds:** Intended for development and personal installs from this tree. Outputs land in `bundled/chrome` and `bundled/firefox` after `npm run build`.
 - **Extension IDs (native messaging):** Chrome and Firefox IDs match the **official** extension so the existing Strongbox desktop native-messaging host configuration continues to work when you run the official Strongbox app. You should still remove the **store** Strongbox extension from a profile before loading this fork, so only one autofill extension is active.
 
